@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Administration · Kreno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE6;
+    --paper-2:#EAE4D6;
+    --ink:#1B2A4A;
+    --ink-soft:#4A5670;
+    --mustard:#D9A441;
+    --mustard-dark:#9C731E;
+    --line:#D8D0BE;
+    --danger:#B3441E;
+    --danger-bg:#FBEAE2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+  }
+  .screen{
+    width:100%;
+    max-width:720px;
+    min-height:100vh;
+    padding:2rem 1.25rem 4rem;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--mustard-dark);
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-size:24px;
+    font-weight:500;
+    line-height:1.3;
+    margin:0 0 8px;
+  }
+  .subtitle{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    margin:0 0 1.5rem;
+  }
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+
+  /* --- Gate --- */
+  .gate{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    max-width:360px;
+    margin:3rem auto 0;
+  }
+  .gate label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin:0 0 6px;}
+  .gate input{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    padding:11px 12px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    margin-bottom:12px;
+  }
+  .gate button{
+    width:100%;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    padding:13px;
+    border-radius:10px;
+    border:none;
+    background:var(--ink);
+    color:var(--paper);
+    cursor:pointer;
+  }
+  .gate p.err{font-size:12.5px;color:var(--danger);margin:0 0 10px;display:none;}
+  .gate p.note{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:10px 0 0;}
+
+  /* --- Dashboard --- */
+  .dash{display:none;}
+  .toolbar{
+    display:flex;
+    gap:10px;
+    margin-bottom:1.25rem;
+  }
+  .toolbar input{
+    flex:1;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+  }
+  .stat-strip{
+    display:flex;
+    gap:10px;
+    margin-bottom:1.25rem;
+    flex-wrap:wrap;
+  }
+  .stat-chip{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .stat-chip b{color:var(--ink);font-family:'Fraunces',serif;font-size:15px;font-weight:600;}
+  .account-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.1rem 1.25rem;
+    margin-bottom:12px;
+  }
+  .account-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .account-name{
+    font-family:'Fraunces',serif;
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 2px;
+  }
+  .account-meta{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+  .plan-tag{
+    font-size:11px;
+    font-weight:600;
+    padding:3px 10px;
+    border-radius:20px;
+    background:var(--paper-2);
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .plan-tag.solo{background:#FBEFDA;color:var(--mustard-dark);}
+  .plan-tag.salon{background:#1B2A4A;color:var(--paper);}
+  .account-figures{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .figure{font-size:12.5px;color:var(--ink-soft);}
+  .figure b{color:var(--ink);}
+  .account-actions{
+    display:flex;
+    gap:8px;
+  }
+  .btn-mini{
+    font-family:'Inter',sans-serif;
+    font-size:12.5px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .btn-mini.danger{border-color:var(--danger);color:var(--danger);}
+  .empty{
+    background:#fff;
+    border:1px dashed var(--line);
+    border-radius:var(--radius);
+    padding:2rem 1.25rem;
+    text-align:center;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .modal{display:none;position:fixed;inset:0;background:rgba(27,42,74,.45);z-index:50;align-items:center;justify-content:center;padding:1.25rem;}
+  .modal-card{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:1.5rem;box-sizing:border-box;}
+  .modal-title{font-family:'Fraunces',serif;font-size:18px;font-weight:500;margin:0 0 8px;}
+  .modal-text{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 1rem;}
+  .modal-input{
+    width:100%;box-sizing:border-box;font-family:'Inter',sans-serif;font-size:16px;
+    padding:11px 12px;border-radius:8px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);margin-bottom:1rem;
+  }
+  .modal-actions{display:flex;gap:10px;}
+  .modal-actions button{
+    flex:1;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;
+    padding:11px;border-radius:9px;cursor:pointer;
+  }
+  .modal-cancel{border:1px solid var(--line);background:transparent;color:var(--ink);}
+  .modal-confirm{border:none;background:var(--danger);color:#fff;}
+  .logout-link{
+    display:inline-block;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-decoration:none;
+    margin-top:1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="screen">
+
+  <p class="eyebrow">Administration</p>
+  <h1>Contrôle des comptes prestataires</h1>
+  <p class="subtitle">Vue d'ensemble de tous les salons inscrits sur cet appareil : suppression de comptes, nettoyage de la liste, etc.</p>
+
+  <div class="gate" id="gate">
+    <label for="gate-password">Mot de passe administrateur</label>
+    <input id="gate-password" type="password" autocomplete="off">
+    <p class="err" id="gate-error">Mot de passe incorrect.</p>
+    <button id="gate-btn">Accéder au panneau</button>
+    <p class="note">Ce contrôle est local à ce navigateur : il protège l'accès visuel à la page, mais n'importe qui ayant accès à cet appareil et à ce mot de passe peut y entrer. Ne partagez pas ce mot de passe et changez-le dans le code si besoin (variable <code>ADMIN_PASSWORD</code>).</p>
+  </div>
+
+  <div class="dash" id="dash">
+    <div class="stat-strip" id="stat-strip"></div>
+    <div class="toolbar">
+      <input type="text" id="search" placeholder="Rechercher un salon, un e-mail...">
+    </div>
+    <div id="account-list"></div>
+    <a class="logout-link" href="#" id="lock-link">Verrouiller le panneau</a>
+  </div>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <p class="modal-title" id="modal-title">Confirmer la suppression</p>
+    <p class="modal-text" id="modal-text"></p>
+    <input class="modal-input" id="modal-input" type="text" placeholder="Tapez SUPPRIMER">
+    <div class="modal-actions">
+      <button class="modal-cancel" id="modal-cancel">Annuler</button>
+      <button class="modal-confirm" id="modal-confirm">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Le mot de passe réel est vérifié côté serveur, dans les edge functions
+  // admin-accounts / admin-delete-account (jamais exposé au navigateur au-delà
+  // de ce que l'admin tape lui-même). Ce gate local ne sert qu'à l'UX : le
+  // mot de passe saisi est envoyé en header à chaque appel, et le serveur
+  // rejette (401) si besoin — donc pas de vraie faille même si ce contrôle
+  // client était contourné.
+  const SUPABASE_URL = 'https://thxbpjumbntiqwexsqut.supabase.co';
+  const SUPABASE_FUNCTIONS_URL = SUPABASE_URL + '/functions/v1';
+  const SESSION_KEY = 'creneau-admin-key'; // stocke le mot de passe saisi, pas un simple flag
+
+  const PLAN_LABELS = { free: 'Free', solo: 'Solo', salon: 'Salon' };
+
+  function escapeHtml(str){
+    return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  async function callAdmin(path, opts = {}){
+    const adminKey = sessionStorage.getItem(SESSION_KEY) || '';
+    const res = await fetch(SUPABASE_FUNCTIONS_URL + path, {
+      ...opts,
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-key': adminKey,
+        ...(opts.headers || {})
+      }
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || 'Erreur serveur.');
+    return data;
+  }
+
+  // --- Gate ---
+  const gateEl = document.getElementById('gate');
+  const dashEl = document.getElementById('dash');
+  const gateError = document.getElementById('gate-error');
+
+  async function unlock(){
+    gateEl.style.display = 'none';
+    dashEl.style.display = 'block';
+    await render();
+  }
+
+  if(sessionStorage.getItem(SESSION_KEY)){
+    unlock();
+  }
+
+  document.getElementById('gate-btn').addEventListener('click', async () => {
+    const val = document.getElementById('gate-password').value;
+    sessionStorage.setItem(SESSION_KEY, val);
+    gateError.style.display = 'none';
+    try{
+      await unlock();
+    } catch(e){
+      sessionStorage.removeItem(SESSION_KEY);
+      dashEl.style.display = 'none';
+      gateEl.style.display = 'block';
+      gateError.textContent = 'Mot de passe incorrect.';
+      gateError.style.display = 'block';
+    }
+  });
+  document.getElementById('gate-password').addEventListener('keydown', e => {
+    if(e.key === 'Enter') document.getElementById('gate-btn').click();
+  });
+  document.getElementById('lock-link').addEventListener('click', e => {
+    e.preventDefault();
+    sessionStorage.removeItem(SESSION_KEY);
+    dashEl.style.display = 'none';
+    gateEl.style.display = 'block';
+    document.getElementById('gate-password').value = '';
+  });
+
+  // --- Dashboard ---
+  let pendingDeleteId = null;
+  let currentAccounts = [];
+  const modal = document.getElementById('modal');
+  const modalInput = document.getElementById('modal-input');
+
+  function openDeleteModal(id, label){
+    pendingDeleteId = id;
+    document.getElementById('modal-title').textContent = 'Supprimer ' + label + ' ?';
+    document.getElementById('modal-text').innerHTML =
+      'Cette action supprime définitivement ce compte de la base (auth + profil, prestations, collaborateurs, liste d\u2019attente, abonnement). Irréversible. Tapez <b>SUPPRIMER</b> pour confirmer.';
+    modalInput.value = '';
+    modal.style.display = 'flex';
+    modalInput.focus();
+  }
+
+  document.getElementById('modal-cancel').addEventListener('click', () => {
+    modal.style.display = 'none';
+    pendingDeleteId = null;
+  });
+  document.getElementById('modal-confirm').addEventListener('click', async () => {
+    if(modalInput.value.trim().toUpperCase() !== 'SUPPRIMER') return;
+    if(!pendingDeleteId) return;
+
+    const confirmBtn = document.getElementById('modal-confirm');
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Suppression…';
+    try{
+      await callAdmin('/admin-delete-account', {
+        method: 'POST',
+        body: JSON.stringify({ accountId: pendingDeleteId })
+      });
+      pendingDeleteId = null;
+      modal.style.display = 'none';
+      await render();
+    } catch(e){
+      alert('Erreur : ' + e.message);
+    } finally{
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Supprimer';
+    }
+  });
+
+  function card(account){
+    const plan = account.plan || 'free';
+    const total = 1 + (account.collaborators_count || 0);
+
+    return (
+      '<div class="account-card" data-search="' + escapeHtml(((account.name || '') + ' ' + (account.email || '') + ' ' + account.id).toLowerCase()) + '">' +
+        '<div class="account-top">' +
+          '<div>' +
+            '<p class="account-name">' + escapeHtml(account.name || '(sans nom)') + '</p>' +
+            '<p class="account-meta">' + escapeHtml(account.email || 'e-mail non renseigné') + ' · id : ' + escapeHtml(account.id) + '</p>' +
+          '</div>' +
+          '<span class="plan-tag ' + plan + '">' + escapeHtml(PLAN_LABELS[plan] || plan) + '</span>' +
+        '</div>' +
+        '<div class="account-figures">' +
+          '<span class="figure"><b>' + total + '</b> collaborateur(s)</span>' +
+          '<span class="figure"><b>' + (account.prestations_count || 0) + '</b> prestation(s)</span>' +
+          '<span class="figure"><b>' + (account.waitlist_count || 0) + '</b> en liste d\u2019attente</span>' +
+        '</div>' +
+        '<div class="account-actions">' +
+          '<button class="btn-mini danger" data-id="' + escapeHtml(account.id) + '" data-name="' + escapeHtml(account.name || 'ce compte') + '">Supprimer</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  async function render(){
+    const listEl = document.getElementById('account-list');
+    const strip = document.getElementById('stat-strip');
+
+    const { accounts } = await callAdmin('/admin-accounts');
+    currentAccounts = accounts || [];
+
+    if(!currentAccounts.length){
+      strip.innerHTML = '';
+      listEl.innerHTML = '<p class="empty">Aucun compte prestataire enregistré.</p>';
+      return;
+    }
+
+    const planCounts = { free: 0, solo: 0, salon: 0 };
+    currentAccounts.forEach(a => { planCounts[a.plan || 'free'] = (planCounts[a.plan || 'free'] || 0) + 1; });
+
+    strip.innerHTML =
+      '<div class="stat-chip"><b>' + currentAccounts.length + '</b> compte(s) au total</div>' +
+      '<div class="stat-chip"><b>' + (planCounts.free || 0) + '</b> Free</div>' +
+      '<div class="stat-chip"><b>' + (planCounts.solo || 0) + '</b> Solo</div>' +
+      '<div class="stat-chip"><b>' + (planCounts.salon || 0) + '</b> Salon</div>';
+
+    listEl.innerHTML = currentAccounts.map(card).join('');
+
+    listEl.querySelectorAll('.btn-mini.danger').forEach(btn => {
+      btn.addEventListener('click', () => openDeleteModal(btn.getAttribute('data-id'), btn.getAttribute('data-name')));
+    });
+
+    applySearch();
+  }
+
+  function applySearch(){
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    document.querySelectorAll('.account-card').forEach(card => {
+      card.style.display = !q || card.getAttribute('data-search').includes(q) ? 'block' : 'none';
+    });
+  }
+  document.getElementById('search').addEventListener('input', applySearch);
+</script>
+
+</body>
+</html>
