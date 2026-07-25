@@ -196,7 +196,7 @@
     font-size:13px;
     color:var(--ink-soft);
   }
-  .modal{display:none;position:fixed;inset:0;background:rgba(27,42,74,.45);z-index:50;align-items:center;justify-content:center;padding:1.25rem;}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,37,64,.45);z-index:50;align-items:center;justify-content:center;padding:1.25rem;}
   .modal-card{background:#fff;border-radius:14px;max-width:380px;width:100%;padding:1.5rem;box-sizing:border-box;}
   .modal-title{font-family:'Fraunces',serif;font-size:18px;font-weight:500;margin:0 0 8px;}
   .modal-text{font-size:13.5px;color:var(--ink-soft);line-height:1.5;margin:0 0 1rem;}
@@ -220,6 +220,10 @@
     margin-top:1.5rem;
   }
 </style>
+<!-- Habillage visuel : palette bleu verre + effet dépoli, chargé après le
+     style de base pour reskinner la page via les variables --paper/--ink/... -->
+<link rel="stylesheet" href="apple-glass.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 
@@ -229,32 +233,32 @@
   <h1>Contrôle des comptes prestataires</h1>
   <p class="subtitle">Vue d'ensemble de tous les salons inscrits sur cet appareil : suppression de comptes, nettoyage de la liste, etc.</p>
 
-  <div class="gate" id="gate">
+  <div class="gate card" id="gate">
     <label for="gate-password">Mot de passe administrateur</label>
     <input id="gate-password" type="password" autocomplete="off">
     <p class="err" id="gate-error">Mot de passe incorrect.</p>
-    <button id="gate-btn">Accéder au panneau</button>
+    <button id="gate-btn" class="btn-primary">Accéder au panneau</button>
     <p class="note">Ce contrôle est local à ce navigateur : il protège l'accès visuel à la page, mais n'importe qui ayant accès à cet appareil et à ce mot de passe peut y entrer. Ne partagez pas ce mot de passe et changez-le dans le code si besoin (variable <code>ADMIN_PASSWORD</code>).</p>
   </div>
 
   <div class="dash" id="dash">
     <div class="stat-strip" id="stat-strip"></div>
-    <div class="toolbar">
+    <div class="toolbar search">
       <input type="text" id="search" placeholder="Rechercher un salon, un e-mail...">
     </div>
-    <div id="account-list"></div>
-    <a class="logout-link" href="#" id="lock-link">Verrouiller le panneau</a>
+    <div id="account-list" class="list"></div>
+    <a class="logout-link back-link" href="#" id="lock-link">Verrouiller le panneau</a>
   </div>
 
 </div>
 
-<div class="modal" id="modal">
-  <div class="modal-card">
+<div class="modal-overlay" id="modal">
+  <div class="modal-card card">
     <p class="modal-title" id="modal-title">Confirmer la suppression</p>
     <p class="modal-text" id="modal-text"></p>
     <input class="modal-input" id="modal-input" type="text" placeholder="Tapez SUPPRIMER">
     <div class="modal-actions">
-      <button class="modal-cancel" id="modal-cancel">Annuler</button>
+      <button class="modal-cancel btn-secondary" id="modal-cancel">Annuler</button>
       <button class="modal-confirm" id="modal-confirm">Supprimer</button>
     </div>
   </div>
